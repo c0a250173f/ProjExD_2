@@ -1,6 +1,7 @@
 import os
 import random
 import sys
+import time
 import pygame as pg
 
 
@@ -20,11 +21,30 @@ def check_bound(rct: pg.Rect) -> tuple[bool, bool]:
     画面内ならTrue,画面外ならFalse
     """
     yoko, tate = True, True
-    if rct.left < 0 or WIDTH <  rct.right:
+    if rct.left < 0 or WIDTH < rct.right:
         yoko = False
     if rct.top < 0 or HEIGHT < rct.bottom:
         tate = False
     return yoko, tate
+
+
+def gameover(screen: pg.Surface) -> None:
+    gg_img = pg.Surface((WIDTH, HEIGHT))
+    pg.draw.rect(gg_img, (0, 0, 0), pg.Rect(0, 0, WIDTH, HEIGHT))
+    gg_img.set_alpha(200)
+    fonto = pg.font.Font(None, 80)
+    txt = fonto.render("Game Over", True, (255, 255, 255))
+    txt_rct = txt.get_rect(center = (WIDTH // 2, HEIGHT // 2))
+    gg_img.blit(txt, txt_rct)
+    kk_left_img = pg.image.load("fig/8.png")
+    kk_left_rct = kk_left_img.get_rect(midright = (txt_rct.left - 20, txt_rct.centery))
+    gg_img.blit(kk_left_img, kk_left_rct)
+    kk_right_img = pg.image.load("fig/8.png")
+    kk_right_rct = kk_right_img.get_rect(midright = (txt_rct.right + 70, txt_rct.centery))
+    gg_img.blit(kk_right_img, kk_right_rct)
+    screen.blit(gg_img, (0, 0))
+    pg.display.update()
+    time.sleep(5)
 
 
 def main():
@@ -50,7 +70,7 @@ def main():
 
 
         if kk_rct.colliderect(bb_rct):
-            print("ゲームオーバー")
+            gameover(screen)
             return
         screen.blit(bg_img, [0, 0]) 
 
@@ -78,7 +98,6 @@ def main():
             vx *= -1
         if not tate:
             vy *= -1
-        check_bound(bb_rct)
 
         screen.blit(bb_img, bb_rct)
         pg.display.update()
