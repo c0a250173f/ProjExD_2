@@ -88,6 +88,7 @@ def main():
     bb_rct = bb_img.get_rect()
     bb_rct.centerx = random.randint(0, WIDTH)
     bb_rct.centery = random.randint(0, HEIGHT)
+    
     vx, vy = +5, +5
     clock = pg.time.Clock()
     tmr = 0
